@@ -21,13 +21,15 @@
 
   /* ── État de la recherche ── */
   var etat = { ville: '', arrivee: '', depart: '', adultes: 2, enfants: 0, bebes: 0 };
-  var memo = charger('sessionStorage', CLE, {});
+  var SUR_LISTE = !!document.getElementById('resultat');
+  var memo = SUR_LISTE ? {} : charger('sessionStorage', CLE, {});
   var adresse = new URLSearchParams(window.location.search);
   Object.keys(etat).forEach(function (k) {
     var v = adresse.has(k) ? adresse.get(k) : memo[k];
     if (v === undefined || v === null) return;
     etat[k] = typeof etat[k] === 'number' ? Math.max(k === 'adultes' ? 1 : 0, parseInt(v, 10) || 0) : String(v);
   });
+  if (SUR_LISTE && window.location.search && window.history.replaceState) window.history.replaceState(null, '', window.location.pathname + window.location.hash);
   var FORMAT = /^\d{4}-\d{2}-\d{2}$/;
   if (!FORMAT.test(etat.arrivee) || etat.arrivee < AUJ) { etat.arrivee = ''; etat.depart = ''; }
   if (!FORMAT.test(etat.depart) || etat.depart <= etat.arrivee) etat.depart = '';
