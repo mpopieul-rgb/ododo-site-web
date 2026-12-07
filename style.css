@@ -892,3 +892,17 @@ section.nuit .atouts.offre li > strong { color: var(--nuit); }
 .galerie-once figcaption { position: absolute; right: 12px; bottom: 12px; font-size: 11px; font-weight: 600; background: rgba(7, 22, 49, .72); color: #fff; border-radius: 999px; padding: 4px 11px; }
 /* dans la vignette, le cadrage garde le léopard entier */
 .carte-logement.once .piste a:first-child img { object-position: 20% 50%; }
+
+/* Choix Propriétaires : logement en loyer fixe ou conciergerie de grandes demeures */
+dialog.choix-proprio { border: 0; padding: 22px; width: 560px; max-width: calc(100vw - 24px); border-radius: 22px; background: var(--blanc); color: var(--texte); box-shadow: var(--ombre-forte); }
+dialog.choix-proprio::backdrop { background: rgba(7, 22, 49, .55); }
+.choix-proprio .tete-choix { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+.choix-proprio h2 { margin: 0; font-size: 1.2rem; line-height: 1.35; color: var(--nuit); }
+.choix-proprio .fermer-choix { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--bord); background: var(--glace); font-size: 1.4rem; line-height: 1; cursor: pointer; color: var(--nuit); }
+.offre-proprio { display: grid; gap: 4px; padding: 16px 18px; margin-top: 10px; border: 1px solid var(--bord); border-radius: 16px; text-decoration: none; color: var(--doux); background: var(--glace); }
+.offre-proprio:hover, .offre-proprio:focus-visible { border-color: var(--accent); background: var(--accent-clair); }
+.offre-proprio .titre-offre { font-weight: 600; font-size: 1.05rem; color: var(--nuit); }
+.offre-proprio .suite-offre { font-weight: 600; color: var(--accent); margin-top: 4px; }
+@media (max-width: 759px) {
+  dialog.choix-proprio { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 22px 22px 0 0; padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); }
+}

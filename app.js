@@ -673,3 +673,33 @@
   setInterval(function () { if (!document.hidden) rafraichir(); }, 300000);
   peindreFavoris(); afficher(); filtrer(); rafraichir();
 })();
+
+/* Bouton « Propriétaires » : choisir entre la reprise d'un logement (loyer fixe) et la conciergerie de grandes
+   demeures. Sans ce script, le lien mène simplement à /proprietaires/, qui renvoie aussi vers la conciergerie. */
+(function () {
+  'use strict';
+  var liens = document.querySelectorAll('a.menu-proprio, a.onglet-proprio');
+  if (!liens.length || !window.HTMLDialogElement) return;
+  var d = document.createElement('dialog');
+  d.className = 'choix-proprio';
+  d.setAttribute('aria-labelledby', 'choix-proprio-titre');
+  d.innerHTML =
+    '<div class="tete-choix"><h2 id="choix-proprio-titre">Propriétaires : que souhaitez-vous nous confier ?</h2>' +
+    '<button type="button" class="fermer-choix" aria-label="Fermer">\u00d7</button></div>' +
+    '<a class="offre-proprio" href="/proprietaires/"><span class="titre-offre">Mon appartement ou ma maison</span>' +
+    '<span>Nous le reprenons avec un loyer fixe, que le logement soit occupé ou non. Contrat de 3 ans, un seul interlocuteur.</span>' +
+    '<span class="suite-offre">Proposer mon logement \u2192</span></a>' +
+    '<a class="offre-proprio" href="/conciergerie-domaines/"><span class="titre-offre">Mon château ou ma grande demeure</span>' +
+    '<span>Conciergerie autour de La Flèche et Durtal : vous restez le loueur, nous nous occupons du terrain.</span>' +
+    '<span class="suite-offre">Découvrir la conciergerie \u2192</span></a>';
+  document.body.appendChild(d);
+  d.querySelector('.fermer-choix').addEventListener('click', function () { d.close(); });
+  d.addEventListener('click', function (ev) { if (ev.target === d) d.close(); });
+  d.addEventListener('close', function () { document.body.classList.remove('fige'); });
+  Array.prototype.forEach.call(liens, function (a) {
+    a.addEventListener('click', function (ev) {
+      if (ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.button) return;
+      ev.preventDefault(); d.showModal(); document.body.classList.add('fige');
+    });
+  });
+})();
