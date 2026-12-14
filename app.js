@@ -104,6 +104,7 @@
     return true;
   }
   function sejour(j, a, d) {
+    if (j[a] && j[a].a === false) return { ok: false, motif: 'Pas d\'arrivée possible ce jour-là. Choisissez un autre jour d\'arrivée.' };
     if (!departPossible(j, a, d)) return { ok: false, motif: 'Au moins une de ces nuits est déjà prise. Choisissez d\'autres dates.' };
     var total = 0, nuits = 0;
     for (var c = a; c < d; c = lendemain(c)) { total += Number(j[c].p) || 0; nuits++; }
