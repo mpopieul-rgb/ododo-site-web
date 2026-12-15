@@ -27,7 +27,7 @@
     });
 
   /* Groupes avec stagger : chaque enfant direct reçoit un délai progressif */
-  ['.grille3', '.cartes', '.gestes', '.chiffres', '.points']
+  ['.grille3', '.cartes', '.gestes', '.chiffres', '.points', '.confiance', '.sources']
     .forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (parent) {
         Array.prototype.forEach.call(parent.children, function (child, i) {
