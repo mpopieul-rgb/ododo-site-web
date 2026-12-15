@@ -1271,3 +1271,189 @@ h3 { font-size: 17px; letter-spacing: -.01em; }
   .vedette { animation: none; }
 }
 
+
+
+/* ododo-flat-2026 */
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   O'dodo — Design plat éditorial 2026-12
+   Séparateurs · Icônes nues · Zéro case arrondie
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── Blocs de contenu — remplacement cases → traits ── */
+.bloc {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 24px 0;
+  border-top: 1px solid var(--bord);
+}
+section.fond .bloc { background: none; }
+
+/* En grille 3 colonnes : trait au niveau du conteneur, pas de chaque item */
+.grille3 {
+  border-top: 1px solid var(--bord);
+  padding-top: 0;
+}
+.grille3 .bloc {
+  border-top: none;
+  padding: 20px 0;
+}
+
+/* Hover lift désactivé */
+.grille3 .bloc:hover {
+  translate: 0;
+  box-shadow: none;
+}
+
+/* Pictos — icônes nues, fond coloré supprimé */
+.bloc .picto {
+  background: none;
+  border-radius: 0;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 10px;
+}
+.bloc .picto .ico {
+  width: 24px;
+  height: 24px;
+  color: var(--accent);
+}
+.picto.c0, .picto.c1, .picto.c2 {
+  background: none;
+  color: var(--accent);
+}
+
+/* ── Section nuit — glass morphism supprimé ── */
+section.nuit .bloc {
+  background: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border: none;
+  border-top: 1px solid rgba(255,255,255,.14);
+  box-shadow: none;
+}
+section.nuit .grille3 {
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+section.nuit .grille3 .bloc { border-top: none; }
+section.nuit .bloc::before { display: none; }
+section.nuit .bloc .picto {
+  background: none;
+  color: var(--accent-vif);
+}
+
+/* ── Points (icône + texte) — fond des pastilles supprimé ── */
+.points .picto {
+  background: none;
+  color: var(--accent);
+  border-radius: 0;
+  width: 32px;
+  height: 32px;
+}
+.points li:nth-child(3n+2) .picto,
+.points li:nth-child(3n) .picto {
+  background: none;
+  color: var(--accent);
+}
+
+/* ── Étapes numérotées — accent gauche, sans case ── */
+.gestes li {
+  background: none;
+  border: none;
+  border-left: 2px solid var(--accent);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 10px 0 10px 18px;
+  grid-template-columns: 36px 1fr;
+  column-gap: 10px;
+}
+.gestes li::before {
+  background: none;
+  color: var(--accent);
+  border-radius: 0;
+  box-shadow: none;
+  width: 36px;
+  height: auto;
+  font-size: 24px;
+  font-weight: 700;
+  align-self: start;
+  line-height: 1.1;
+}
+
+/* ── Couchages — séparateurs horizontaux ── */
+.couchages li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--bord);
+  padding: 18px 0;
+  gap: 6px;
+}
+.couchages li:first-child { border-top: 1px solid var(--bord); }
+
+/* ── Chiffres clés — ligne avec séparateurs verticaux ── */
+.chiffres {
+  border-top: 1px solid var(--bord);
+  border-bottom: 1px solid var(--bord);
+  gap: 0;
+}
+.chiffres li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-right: 1px solid var(--bord);
+  padding: 16px 12px;
+  align-items: flex-start;
+  text-align: left;
+  gap: 4px;
+}
+.chiffres li:last-child { border-right: none; }
+
+/* Icône chiffres — alignée à gauche */
+.chiffres .pastille-ico {
+  background: none;
+  border-radius: 0;
+  width: 24px;
+  height: 24px;
+  margin-bottom: 4px;
+}
+
+/* ── FAQ — traits horizontaux simples ── */
+details {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--bord);
+  margin-bottom: 0;
+  padding: 0;
+}
+details:first-of-type { border-top: 1px solid var(--bord); }
+details summary { padding: 18px 0; }
+
+/* ── Boîte de réservation — allégée mais intacte ── */
+.boite-resa {
+  border-radius: 10px;
+  box-shadow: 0 2px 14px rgba(20,18,14,.08);
+}
+.boite-resa .champs { border-radius: 6px; }
+
+/* ── Stats Matthieu dans section nuit — traits propres ── */
+.hote .hote-stats li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-left: 2px solid var(--accent-vif);
+  padding: 4px 0 4px 12px;
+}
+
+/* ── Puces — fond supprimé, juste le tag ── */
+.puces li {
+  background: none;
+  border-color: var(--bord);
+  border-radius: 4px;
+}
+
+/* ── Alerte & résultat — arrondis réduits ── */
+.alerte, .resultat { border-radius: 4px; }
+
