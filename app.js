@@ -704,3 +704,36 @@
     });
   });
 })();
+
+/* ── Révélation au défilement ── */
+(function () {
+  if (!window.IntersectionObserver || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var GRPS = ['.confiance li', '.carte-logement', '.atouts li', '.gestes li', '.avis', '.sources li', '.ville'];
+  var SOLO = '.bloc:not(.boite-resa), .bilan';
+  var obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var el = e.target, dl = Number(el.dataset.dl) || 0;
+      setTimeout(function () { el.classList.add('vu'); }, dl);
+      obs.unobserve(el);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -16px 0px' });
+  function register(els, stagger) {
+    els.forEach(function (el) {
+      el.classList.add('anm');
+      if (stagger) {
+        var idx = 0, sib = el.previousElementSibling;
+        while (sib) { idx++; sib = sib.previousElementSibling; }
+        el.dataset.dl = idx * 90;
+      }
+      obs.observe(el);
+    });
+  }
+  GRPS.forEach(function (sel) { register(Array.prototype.slice.call(document.querySelectorAll(sel)), true); });
+  Array.prototype.slice.call(document.querySelectorAll(SOLO)).forEach(function (el) { el.classList.add('anm'); obs.observe(el); });
+  setTimeout(function () {
+    Array.prototype.slice.call(document.querySelectorAll('.anm:not(.vu)')).forEach(function (el) {
+      if (el.getBoundingClientRect().top < window.innerHeight) { el.classList.add('vu'); }
+    });
+  }, 100);
+})();

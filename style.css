@@ -150,8 +150,8 @@ section.fond .bloc { background: var(--glace); }
 .puces li { background: var(--glace); border: 1px solid var(--bord); border-radius: 999px; padding: 6px 14px; font-size: 14px; font-weight: 500; }
 .gestes { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; counter-reset: geste; }
 @media (min-width: 760px) { .gestes { grid-template-columns: repeat(3, 1fr); } }
-.gestes li { counter-increment: geste; display: grid; grid-template-columns: 46px 1fr; column-gap: 12px; align-items: start; }
-.gestes li::before { content: counter(geste); grid-row: span 2; width: 46px; height: 46px; border-radius: 50%; background: var(--nuit); color: var(--accent-vif); font-weight: 700; display: flex; align-items: center; justify-content: center; }
+.gestes li { counter-increment: geste; display: grid; grid-template-columns: 46px 1fr; column-gap: 14px; align-items: start; background: var(--blanc); border: 1px solid var(--bord); border-radius: 20px; padding: 18px; box-shadow: 0 4px 18px rgba(20,18,14,.07); }
+.gestes li::before { content: counter(geste); grid-row: span 2; width: 46px; height: 46px; border-radius: 14px; background: var(--nuit); color: var(--accent-vif); font-weight: 700; font-size: 15px; display: flex; align-items: center; justify-content: center; flex: 0 0 46px; }
 .gestes strong { color: var(--nuit); } .gestes span { color: var(--doux); font-size: 15px; }
 .ville { position: relative; display: block; border-radius: var(--rayon); overflow: hidden; aspect-ratio: 16 / 10; color: #fff; text-decoration: none; background: var(--nuit); }
 .ville img { width: 100%; height: 100%; object-fit: cover; opacity: .75; }
@@ -375,7 +375,7 @@ section.nuit .doux { color: #cfdaee; }
 section.nuit .bloc { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .14); box-shadow: none; }
 section.nuit .bloc .picto { background: var(--accent-vif); color: var(--nuit-fonce); }
 section.nuit .puces li { background: transparent; border-color: rgba(255, 255, 255, .24); color: #fff; }
-.gestes li::before { background: var(--bleu); color: #fff; }
+.gestes li::before { background: var(--accent); color: #fff; box-shadow: 0 4px 10px rgba(198,93,26,.22); }
 .chiffres .ico { color: var(--bleu); }
 .chiffres li, .couchages li { background: var(--blanc); }
 .boite-resa { box-shadow: var(--ombre-forte); border-radius: 24px; }
@@ -502,7 +502,7 @@ dialog.feuille .corps { padding: 6px 20px 30px; }
 .sceau .croissant { fill: var(--accent-vif); }
 .sceau .astres path { fill: var(--accent-vif); }
 .sceau .valeur { position: absolute; left: 54.200%; top: 53%; transform: translate(-50%, -50%); display: flex; align-items: baseline; color: #fff; line-height: 1; white-space: nowrap; }
-.sceau b { font-size: 56px; letter-spacing: -.04em; } .sceau small { font-size: 16px; color: #cfdaee; margin-left: 2px; }
+.sceau b { font-size: 56px; letter-spacing: -.04em; font-family: 'DM Serif Display', Georgia, serif; font-weight: 400; } .sceau small { font-size: 16px; color: #cfdaee; margin-left: 2px; }
 .sceau:not(.grand) b { font-size: 42px; }
 
 .bilan { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 18px; margin-bottom: 28px; }
@@ -534,7 +534,7 @@ section.nuit .puces li::before { content: "✓"; color: var(--accent-vif); font-
 
 /* Hôte : carte haut de gamme */
 section.fond .hote, .hote { display: grid; grid-template-columns: 1fr; gap: 0; align-items: stretch; border-radius: 32px; overflow: hidden; color: #cfdaee; box-shadow: var(--ombre-forte);
-  background: radial-gradient(90% 130% at 100% 0%, #1d447f 0%, var(--nuit) 52%, var(--nuit-fonce) 100%); }
+  background: radial-gradient(90% 130% at 100% 0%, #2a3a30 0%, var(--nuit) 52%, var(--nuit-fonce) 100%); }
 .hote-photo { position: relative; min-height: 320px; }
 .hote-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 25%; }
 .hote-ruban { position: absolute; left: 18px; bottom: 18px; display: inline-flex; align-items: center; gap: 8px; background: rgba(255, 255, 255, .95); color: var(--nuit); font-weight: 600; font-size: 14px; border-radius: 999px; padding: 8px 16px 8px 8px; box-shadow: 0 8px 22px rgba(0, 0, 0, .25); }
@@ -555,17 +555,18 @@ section.fond .hote, .hote { display: grid; grid-template-columns: 1fr; gap: 0; a
 }
 
 /* Chiffres et atouts : on lit le nombre d'abord */
-.pastille-ico { width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: linear-gradient(145deg, #2465c8, var(--nuit)); color: #fff; box-shadow: 0 8px 18px rgba(28, 84, 178, .28); }
-.pastille-ico .ico { width: 26px; height: 26px; color: #fff; }
+.pastille-ico { width: 48px; height: 48px; border-radius: 15px; display: flex; align-items: center; justify-content: center; background: var(--glace); border: 1px solid var(--bord); color: var(--doux); }
+.pastille-ico .ico { width: 26px; height: 26px; }
 .chiffres li { gap: 0; padding: 14px 4px 12px; border-radius: 18px; }
 .chiffres .pastille-ico { width: 40px; height: 40px; border-radius: 13px; margin-bottom: 6px; }
 .chiffres .pastille-ico .ico { width: 22px; height: 22px; }
 .chiffres strong { font-size: 30px; line-height: 1.1; font-weight: 700; }
 .chiffres li > span:last-child { font-size: 12.5px; font-weight: 500; }
 .atouts { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.atouts li { display: flex; flex-direction: column; background: var(--blanc); border: 1px solid var(--bord); border-radius: 22px; padding: 16px; box-shadow: 0 6px 22px rgba(12, 33, 66, .07); line-height: 1.35; }
+.atouts li { display: flex; flex-direction: column; background: var(--blanc); border: 1px solid var(--bord); border-radius: 22px; padding: 16px; box-shadow: 0 6px 22px rgba(12, 33, 66, .07); line-height: 1.35; transition: box-shadow .2s, transform .2s; }
+@media (hover: hover) { .atouts li:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(12,33,66,.13); } }
 .atouts .pastille-ico { margin-bottom: 12px; }
-.atouts li:nth-child(even) .pastille-ico { background: linear-gradient(145deg, var(--accent-vif), var(--accent)); box-shadow: 0 8px 18px rgba(196, 77, 8, .28); }
+.atouts li:nth-child(even) .pastille-ico { background: var(--accent-clair); border-color: rgba(198,93,26,.18); color: var(--accent); }
 .atouts .valeur { margin: 0; color: var(--nuit); font-weight: 600; font-size: 14px; }
 .atouts .valeur b { font-size: 36px; line-height: 1.1; letter-spacing: -.03em; margin-right: 2px; }
 .atouts li > strong { color: var(--nuit); font-size: 15px; margin-top: 4px; }
@@ -611,7 +612,7 @@ section.fond .hote, .hote { display: grid; grid-template-columns: 1fr; gap: 0; a
 .reperes .ico { width: 36px; height: 36px; padding: 8px; border-radius: 12px; background: var(--bleu-clair); color: var(--bleu); }
 
 /* Propriétaires */
-.appel-proprio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border-radius: 28px; padding: 30px 26px; color: #cfdaee; background: radial-gradient(90% 160% at 100% 0%, #1d447f 0%, var(--nuit) 55%, var(--nuit-fonce) 100%); box-shadow: var(--ombre-forte); }
+.appel-proprio { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; border-radius: 28px; padding: 30px 26px; color: #cfdaee; background: radial-gradient(90% 160% at 100% 0%, #2a3a30 0%, var(--nuit) 55%, var(--nuit-fonce) 100%); box-shadow: var(--ombre-forte); }
 .appel-proprio h2 { color: #fff; margin: 0 0 6px; } .appel-proprio p:last-child { margin: 0; }
 .peines { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 760px) { .peines { grid-template-columns: repeat(3, 1fr); } }
@@ -902,4 +903,10 @@ dialog.choix-proprio::backdrop { background: rgba(7, 22, 49, .55); }
 .offre-proprio .suite-offre { font-weight: 600; color: var(--accent); margin-top: 4px; }
 @media (max-width: 759px) {
   dialog.choix-proprio { margin: auto auto 0; width: 100vw; max-width: 100vw; border-radius: 22px 22px 0 0; padding: 20px 18px calc(22px + env(safe-area-inset-bottom)); }
+}
+
+/* ── Révélation au défilement ── */
+@media (prefers-reduced-motion: no-preference) {
+  .anm { opacity: 0; transform: translateY(22px); transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1); }
+  .anm.vu { opacity: 1; transform: none; }
 }
