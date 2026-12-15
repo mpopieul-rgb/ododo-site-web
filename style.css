@@ -1,4 +1,4 @@
-/* O'dodo — site de réservation directe. Téléphone d'abord.
+﻿/* O'dodo — site de réservation directe. Téléphone d'abord.
    Palette éditoriale 2026 : sable chaud, terracotta, charbon et vert forêt. */
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
 @font-face { font-family: Poppins; src: url(/polices/poppins-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
@@ -910,3 +910,165 @@ dialog.choix-proprio::backdrop { background: rgba(7, 22, 49, .55); }
   .anm { opacity: 0; transform: translateY(22px); transition: opacity .55s cubic-bezier(.22, 1, .36, 1), transform .55s cubic-bezier(.22, 1, .36, 1); }
   .anm.vu { opacity: 1; transform: none; }
 }
+
+
+
+/* ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   O'dodo — Refonte premium 2026-12
+   Moins d'arrondis · Icônes affinées · Finitions haut de gamme
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ */
+
+/* ── Variables globales ── */
+:root {
+  --rayon: 10px;
+  --ombre: 0 4px 20px rgba(20, 18, 14, .08);
+  --ombre-forte: 0 10px 32px rgba(20, 18, 14, .13);
+}
+
+/* ── Icônes — traits affinés ── */
+.ico { stroke-width: 1.3; }
+.bouton .ico { stroke-width: 2; }
+.rond .ico { stroke-width: 2; }
+
+/* ── Boutons — sortis du style pilule ── */
+.bouton {
+  border-radius: 10px;
+  letter-spacing: .015em;
+}
+.bouton.action {
+  box-shadow: 0 4px 14px rgba(196, 77, 8, .22);
+}
+.bouton.action:hover {
+  box-shadow: 0 8px 22px rgba(196, 77, 8, .28);
+  transform: translateY(-1px);
+}
+.bouton.clair {
+  border: 1.5px solid rgba(43, 42, 40, .35);
+}
+.bouton.clair:hover { background: var(--glace); }
+
+/* ── Navigation desktop ── */
+.haut nav a { border-radius: 8px; }
+
+/* ── Pastilles catégories ── */
+.cat .pastille,
+.pastille.c-tresor,
+.pastille.c-zoo,
+.pastille.c-famille,
+.pastille.c-pro,
+.pastille.c-mer { border-radius: 12px; }
+.cat[aria-pressed="true"] { border-bottom-color: var(--accent); }
+.cat[aria-pressed="true"] .pastille {
+  background: var(--nuit); color: #fff; border-color: var(--nuit);
+  box-shadow: 0 3px 10px rgba(20,18,14,.18);
+}
+
+/* ── Cartes logement ── */
+.carte-logement .image { border-radius: 12px; }
+.badge {
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+
+/* Indicateurs carrousel → tirets fins style Airbnb 2024 */
+.points-photo i {
+  border-radius: 2px;
+  width: 14px;
+  height: 3px;
+}
+.points-photo i.actif,
+.points-photo:not(.suivi) i:first-child { transform: none; }
+
+/* ── Vedette hero ── */
+.vedette { border-radius: 18px; }
+
+/* ── Blocs de contenu ── */
+.bloc {
+  border-radius: 12px;
+  transition: transform .22s, box-shadow .22s;
+}
+@media (hover: hover) {
+  .bloc:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--ombre-forte);
+  }
+}
+.bloc .picto {
+  border-radius: 10px;
+  width: 48px;
+  height: 48px;
+  background: rgba(43, 42, 40, .06);
+  color: var(--nuit);
+}
+.bloc .picto .ico { width: 24px; height: 24px; }
+.picto.c0, .picto.c1, .picto.c2 {
+  background: rgba(43, 42, 40, .06);
+  color: var(--nuit);
+}
+section.nuit .bloc .picto {
+  background: rgba(255, 255, 255, .12);
+  color: #fff;
+}
+
+/* Points atouts sur fiches logement */
+.points .picto { border-radius: 10px; }
+.points li:nth-child(3n+2) .picto,
+.points li:nth-child(3n) .picto {
+  background: rgba(43, 42, 40, .06);
+  color: var(--nuit);
+}
+
+/* ── Étapes numérotées ── */
+.gestes li { border-radius: 14px; }
+.gestes li::before { border-radius: 8px; }
+
+/* ── Boîte de réservation ── */
+.boite-resa { border-radius: 16px; }
+.boite-resa .champs { border-radius: 10px; }
+
+/* ── Chiffres & couchages sur fiche ── */
+.chiffres li { border-radius: 10px; }
+.couchages li { border-radius: 10px; }
+
+/* ── FAQ / details ── */
+details { border-radius: 10px; }
+
+/* ── Encart informatif ── */
+.encart { border-radius: 12px; }
+
+/* ── CTA appel ── */
+.appel { border-radius: 18px; }
+
+/* ── Mosaïque photos fiche ── */
+@media (min-width: 860px) { .mosaique { border-radius: 12px; } }
+dialog.photos img { border-radius: 10px; }
+.voir-photos { border-radius: 8px; border-color: rgba(43, 42, 40, .4); }
+
+/* ── Puces tags ── */
+.puces li { border-radius: 6px; }
+
+/* ── Carte ville destination ── */
+.ville { border-radius: 12px; }
+
+/* ── Dialog recherche ── */
+.chercher .etape { border-radius: 14px; }
+.choix { border-radius: 10px; }
+@media (min-width: 760px) { dialog.chercher { border-radius: 20px; } }
+
+/* ── Alerte & résultat ── */
+.alerte { border-radius: 8px; }
+.resultat { border-radius: 8px; }
+
+/* ── Icône grand (placeholder Dunkerque) ── */
+.ico.grand { stroke-width: 0.9; }
+
+/* ── Section de fond légère ── */
+section.fond { background: var(--glace); }
+
+/* ── Typographie affinée ── */
+h1, h2 { letter-spacing: -.028em; }
+h3 { font-size: 17px; letter-spacing: -.01em; }
+.boite-resa .champs span { letter-spacing: .06em; }
+
