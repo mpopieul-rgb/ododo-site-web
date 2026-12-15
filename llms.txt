@@ -1,4 +1,4 @@
-# O'dodo
+﻿# O'dodo
 
 > O'dodo propose des locations de vacances et de courte durée à thème (week-ends, séjours en famille, déplacements professionnels), en réservation directe, à Angers (Maine-et-Loire) et à La Flèche (Sarthe, à 5 minutes du Zoo de La Flèche). Ouverture prochaine à Dunkerque. Pour les familles et les déplacements professionnels. Signature : Une grande sérénité, et des petites attentions.
 
@@ -9,7 +9,7 @@ Réserver en direct sur ce site coûte moins cher que sur une plateforme : il n'
 - [Le Refuge des explorateurs, La Flèche](https://ododo-logement.fr/logements/le-refuge/) : Le Refuge des explorateurs est un hébergement insolite pour 6 voyageurs (4 adultes au maximum) au cœur de La Flèche, dans la Sarthe, à 5 minutes en voiture du Zoo de La Flèche. Il cache une énigme : celle d'Aliénor de Valbré, jeune exploratrice partie sur « Le Vaillant » en 1905 et jamais revenue. Chambres : chambre parentale avec 1 lit queen size 160×200 cm ; chambre des explorateurs avec 2 lits cabane 90×190 cm ; chambre des explorateurs avec 2 lits gigognes (réservés aux enfants). Note 5,0/5, 15 avis Airbnb · 9,7/10 Booking.
 - [Le Studio Vert, La Flèche](https://ododo-logement.fr/logements/le-studio-vert/) : Le Studio Vert est une location de vacances de 33 m² en rez-de-chaussée, au cœur de La Flèche, pour 4 voyageurs. Il se trouve à 5 minutes en voiture du Zoo de La Flèche et dispose de places de parking gratuites juste en face de l'immeuble. Couchages : 1 lit double 140×200 cm + 1 canapé-lit (ou 2 lits simples convertis). Studio sans chambre séparée. Note 4,88/5, 26 avis Airbnb · 8,9/10 Booking 68 avis.
 - [Les 4 Saisons, Angers](https://ododo-logement.fr/logements/les-4-saisons/) : Les 4 Saisons est une location de vacances de 100 m² à Angers, dans le quartier Monplaisir, pour 8 voyageurs. Il compte 4 chambres séparées : chambre Printemps, chambre Été, chambre Automne, chambre Hiver — chacune avec un lit double 160×200 cm. 2 salles d'eau, balcon de 10 m². Le tram s'arrête au pied de l'immeuble et le parking sur place est gratuit. 2 avis Airbnb.
-- [L'Once, La Flèche](https://ododo-logement.fr/logements/l-once/) : L'Once est un appartement de 40 m² à La Flèche, décoré sur le thème du safari, pour 4 voyageurs. Il a une chambre séparée avec 1 lit double 160×200 cm et un canapé-lit au salon. Le Zoo de La Flèche est à 8 minutes en voiture, le centre-ville à 10 minutes à pied. Réservation ouverte en direct.
+- [L'Once, La Flèche](https://ododo-logement.fr/logements/l-once/) : L'Once est un appartement de 40 m² à La Flèche, décoré sur le thème du safari, pour 4 voyageurs. Il a une chambre séparée avec 1 lit double 160×200 cm et un canapé-lit au salon. Le Zoo de La Flèche est à 8 minutes en voiture, le centre-ville à 10 minutes à pied. Ouvert à partir du 18 décembre 2026, réservation en ligne.
 
 ## Destinations
 
@@ -36,3 +36,4 @@ Réserver en direct sur ce site coûte moins cher que sur une plateforme : il n'
 
 - WhatsApp : +33624122470
 - E-mail : mcjflogement@outlook.fr
+
