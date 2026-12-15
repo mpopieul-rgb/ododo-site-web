@@ -1,14 +1,15 @@
 /* O'dodo — site de réservation directe. Téléphone d'abord.
-   Repères familiers des grandes plateformes, couleurs O'dodo : bleu nuit, crème et touches de peps. */
+   Palette éditoriale 2026 : sable chaud, terracotta, charbon et vert forêt. */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
 @font-face { font-family: Poppins; src: url(/polices/poppins-400.woff2) format("woff2"); font-weight: 400; font-display: swap; }
 @font-face { font-family: Poppins; src: url(/polices/poppins-500.woff2) format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: Poppins; src: url(/polices/poppins-600.woff2) format("woff2"); font-weight: 600; font-display: swap; }
 @font-face { font-family: Poppins; src: url(/polices/poppins-700.woff2) format("woff2"); font-weight: 700; font-display: swap; }
 :root {
-  --blanc: #fff; --glace: #f4f7fc; --bleu-clair: #e8f0fc; --bleu: #1c54b2; --nuit: #0c2142; --nuit-fonce: #071631;
-  --texte: #14213d; --doux: #55627a; --bord: #e2e8f2; --trait: #8c98ae;
-  --accent: #c44d08; --accent-fonce: #a33f04; --accent-vif: #ff8a2a; --accent-clair: #fff0e5; --ok: #14784f;
-  --rayon: 18px; --ombre: 0 10px 34px rgba(12, 33, 66, .10); --ombre-forte: 0 22px 50px rgba(12, 33, 66, .18); --large: 1200px;
+  --blanc: #fff; --glace: #f8f4ef; --bleu-clair: #f0ebe3; --bleu: #2a6b4a; --nuit: #1f1f1e; --nuit-fonce: #111110;
+  --texte: #2b2a28; --doux: #6b6560; --bord: #e8e0d6; --trait: #a89f94;
+  --accent: #c65d1a; --accent-fonce: #a34c12; --accent-vif: #e07a3a; --accent-clair: #fff3ea; --ok: #2a6b4a;
+  --rayon: 18px; --ombre: 0 10px 34px rgba(20, 18, 14, .10); --ombre-forte: 0 22px 50px rgba(20, 18, 14, .18); --large: 1200px;
 }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -18,8 +19,8 @@ img { max-width: 100%; height: auto; display: block; }
 a { color: var(--nuit); }
 button { font: inherit; color: inherit; }
 h1, h2, h3 { color: var(--nuit); line-height: 1.22; margin: 0 0 12px; }
-h1 { font-size: clamp(25px, 4.6vw, 38px); font-weight: 700; letter-spacing: -.01em; }
-h2 { font-size: clamp(21px, 3vw, 27px); font-weight: 600; margin-top: 8px; }
+h1 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(27px, 5vw, 44px); font-weight: 400; letter-spacing: -.01em; }
+h2 { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(22px, 3.2vw, 30px); font-weight: 400; margin-top: 8px; }
 h3 { font-size: 18px; font-weight: 600; }
 p { margin: 0 0 14px; }
 .int, .au-large { max-width: var(--large); margin: 0 auto; padding: 0 16px; }
@@ -76,12 +77,12 @@ p { margin: 0 0 14px; }
 .vedette { margin-top: 14px; border-radius: 24px; overflow: hidden; background: var(--nuit); color: #fff; }
 .vedette > img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .vedette .voile { padding: 16px 18px 18px; }
-.vedette .surtitre { font-size: clamp(19px, 3.2vw, 30px); font-weight: 600; color: var(--accent-vif); margin: 0 0 8px; line-height: 1.25; }
-.vedette h1 { color: #fff; font-size: clamp(15px, 1.8vw, 18px); font-weight: 400; margin-bottom: 16px; }
+.vedette .surtitre { font-family: 'DM Serif Display', Georgia, serif; font-size: clamp(22px, 3.6vw, 36px); font-weight: 400; font-style: italic; color: var(--accent-vif); margin: 0 0 8px; line-height: 1.25; }
+.vedette h1 { font-family: 'DM Serif Display', Georgia, serif; color: rgba(255,255,255,0.95); font-size: clamp(15px, 1.8vw, 18px); font-weight: 400; margin-bottom: 16px; }
 @media (min-width: 900px) {
   .vedette { position: relative; min-height: 420px; display: flex; }
   .vedette > img { position: absolute; top: 0; right: 0; width: 62%; height: 100%; aspect-ratio: auto; }
-  .vedette .voile { position: relative; width: 52%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 36px 90px 36px 40px; background: linear-gradient(90deg, var(--nuit) 74%, rgba(27, 48, 80, 0)); }
+  .vedette .voile { position: relative; width: 52%; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding: 36px 90px 36px 40px; background: linear-gradient(90deg, var(--nuit) 74%, rgba(31, 31, 30, 0)); }
 }
 .preuves { display: flex; flex-wrap: wrap; gap: 6px 18px; list-style: none; padding: 0; margin: 14px 0 0; font-size: 14px; font-weight: 500; }
 .preuves li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
@@ -135,7 +136,7 @@ section.fond { background: var(--blanc); border-top: 1px solid var(--bord); bord
 .gris { color: var(--doux); }
 .infos .prix { margin-top: 5px; }
 .infos .prix strong { text-decoration: underline; color: var(--nuit); }
-.carte-logement.bientot .image { display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, #2c68b5, #1b3050); color: #fff; }
+.carte-logement.bientot .image { display: flex; align-items: center; justify-content: center; background: linear-gradient(150deg, #3a7a56, #1f1f1e); color: #fff; }
 .ico.grand { width: 90px; height: 90px; stroke-width: 1.1; }
 
 /* ── Petites attentions, étapes, destinations ── */
