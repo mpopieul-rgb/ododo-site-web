@@ -458,7 +458,8 @@
 @media (min-width: 760px) {
   .dom .d-ou { grid-template-columns: 5fr 7fr; }
 }
-.dom .d-map { width: 100%; height: auto; display: block; max-width: 540px; }
+.dom .d-map { width: 100%; height: auto; display: block; max-width: 540px; overflow: visible; }
+.dom .d-ou > div:last-child { overflow: visible; padding-left: 1.5rem; }
 .dom .d-map .zone {
   fill: var(--d-bleu);
   opacity: .88;
