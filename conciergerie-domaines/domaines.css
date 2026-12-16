@@ -484,44 +484,64 @@
 
 /* ════════════════════════════════════════
    SLIDER HORIZONTAL - Ce que vos hotes feront autour
-   JS ajoute du padding-bottom dynamique sur la section
-   et applique translateX selon la progression scroll.
+   Drag-to-scroll natif : zero padding-bottom supplementaire,
+   zero espace vide. JS gere le drag + l'inertie.
 ════════════════════════════════════════ */
 .dom section:has(.d-vues) {
-  overflow: hidden;
-  padding-right: 0;
-  padding-left: 0;
+  padding-left: 0; padding-right: 0;
 }
-.dom section:has(.d-vues) > .int { padding-right: 0; }
-.dom section:has(.d-vues) .d-sous {
-  padding-left: 24px;
-  font-size: clamp(22px, 2.8vw, 32px);
-  margin-bottom: 24px;
+.dom section:has(.d-vues) > .int {
+  padding-left: 0; padding-right: 0;
+}
+.dom section:has(.d-vues) .d-sous,
+.dom section:has(.d-vues) > .int > h3,
+.dom section:has(.d-vues) .d-chapo,
+.dom section:has(.d-vues) .d-note {
+  padding-left: 24px; padding-right: 24px;
 }
 @media (min-width: 760px) {
-  .dom section:has(.d-vues) > .int { padding-left: 60px; }
-  .dom section:has(.d-vues) .d-sous { padding-left: 0; }
+  .dom section:has(.d-vues) .d-sous,
+  .dom section:has(.d-vues) > .int > h3,
+  .dom section:has(.d-vues) .d-chapo,
+  .dom section:has(.d-vues) .d-note { padding-left: 60px; padding-right: 60px; }
+}
+
+/* Indicateur "glisser" */
+.dom section:has(.d-vues) .d-sous::after {
+  content: "— glisser";
+  font-family: var(--d-sans); font-size: 11px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--d-doux);
+  margin-left: 24px; vertical-align: middle;
 }
 
 .dom .d-vues {
-  display: flex;
-  gap: 3px;
-  overflow: visible;
-  will-change: transform;
-  transition: transform .06s cubic-bezier(.25,.46,.45,.94);
+  display: flex; gap: 3px;
+  overflow-x: auto; overflow-y: hidden;
+  scrollbar-width: none;
+  cursor: grab; user-select: none;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x proximity;
+  /* Fade out sur le bord droit -> invite au scroll */
+  -webkit-mask-image: linear-gradient(to right, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to right, #000 80%, transparent 100%);
 }
+.dom .d-vues::-webkit-scrollbar { display: none; }
+.dom .d-vues.dragging { cursor: grabbing; }
+.dom .d-vues.dragging img { pointer-events: none; }
+
 .dom .d-vues figure {
-  flex: 0 0 360px; margin: 0;
+  flex: 0 0 340px; margin: 0;
   position: relative; overflow: hidden;
+  scroll-snap-align: start;
 }
-@media (min-width: 760px) { .dom .d-vues figure { flex-basis: 420px; } }
-@media (min-width: 1200px) { .dom .d-vues figure { flex-basis: 480px; } }
+@media (min-width: 760px) { .dom .d-vues figure { flex-basis: 400px; } }
+@media (min-width: 1200px) { .dom .d-vues figure { flex-basis: 460px; } }
 
 .dom .d-vues figure img {
-  width: 100%; height: 340px; object-fit: cover; display: block;
-  transition: transform .5s cubic-bezier(.25,.46,.45,.94);
+  width: 100%; height: 320px; object-fit: cover; display: block;
+  transition: transform .6s cubic-bezier(.25,.46,.45,.94);
 }
-.dom .d-vues figure:hover img { transform: scale(1.04); }
+.dom .d-vues:not(.dragging) figure:hover img { transform: scale(1.05); }
 
 .dom .d-vues figure b {
   position: absolute; top: 16px; left: 16px;
@@ -531,10 +551,28 @@
 }
 .dom .d-vues figure figcaption {
   position: absolute; inset: auto 0 0 0;
-  padding: 60px 20px 20px;
+  padding: 64px 20px 20px;
   background: linear-gradient(0deg, rgba(10,14,20,.88), transparent);
   color: #fff; font-family: var(--d-serif); font-size: 17px; font-weight: 400;
   letter-spacing: -.01em;
+}
+
+/* ── Liste secondaire d-aussi ───────────────────────── */
+.dom .d-aussi {
+  list-style: none; margin: 32px 0 0; padding: 24px;
+  display: flex; flex-wrap: wrap; gap: 10px;
+  border-top: 1px solid var(--d-bord);
+}
+@media (min-width: 760px) { .dom .d-aussi { padding: 24px 60px; } }
+.dom .d-aussi li {
+  display: flex; align-items: center; gap: 10px;
+  background: #fff; border: 1px solid var(--d-bord);
+  padding: 10px 16px; font-size: 13px; color: var(--d-noir);
+}
+.dom .d-aussi li b {
+  font-family: var(--d-serif); font-size: 15px; font-weight: 400;
+  color: var(--d-bleu); letter-spacing: -.01em;
+  border-left: 1px solid var(--d-bord); padding-left: 10px;
 }
 
 /* ════════════════════════════════════════
