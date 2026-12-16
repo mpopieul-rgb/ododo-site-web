@@ -3624,6 +3624,21 @@ details p {
 .voile .bouton.action:hover { background: rgba(255,255,255,.12) !important; }
 .source { font-size: 11px; color: var(--lc-doux); margin: 10px 0 0; }
 
+/* HERO PLEINE PAGE — échappe du conteneur .int (max-width: 1120px) */
+.int:has(> .vedette) {
+  max-width: none !important;
+  width: 100% !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.int:has(> .vedette) .voile {
+  padding-left: max(5vw, 24px) !important;
+  padding-right: max(5vw, 24px) !important;
+}
+.int:has(> .vedette) > .source {
+  padding: 10px max(5vw, 24px) 0;
+}
+
 /* Peines list */
 .peines {
   list-style: none;
@@ -3677,7 +3692,7 @@ section.nuit {
   border: 1px solid rgba(255,255,255,.12);
 }
 @media (min-width: 760px) { .atouts.offre { grid-template-columns: repeat(3, 1fr); } }
-@media (min-width: 1100px) { .atouts.offre { grid-template-columns: repeat(6, 1fr); } }
+@media (min-width: 1100px) { .atouts.offre { grid-template-columns: repeat(3, 1fr); } }
 
 .atouts.offre li {
   display: flex;
@@ -3700,12 +3715,13 @@ section.nuit {
   font-weight: 400;
   letter-spacing: -.025em;
   line-height: 1.0;
-  color: #fff;
+  color: var(--lc-noir) !important;
   display: block;
 }
 .atouts.offre strong {
   order: 1;
   font-size: 11px;
+  min-height: 2.8em;
   letter-spacing: .18em;
   text-transform: uppercase;
   color: rgba(255,255,255,.5);
@@ -3768,7 +3784,7 @@ section.nuit {
   display: flex; align-items: center; justify-content: center;
   border-radius: 0 !important;
 }
-.parcours-ico svg { color: var(--lc-doux); }
+.parcours-ico svg { color: var(--lc-noir) !important; }
 .parcours strong {
   font-family: var(--lc-serif);
   font-size: 20px;
