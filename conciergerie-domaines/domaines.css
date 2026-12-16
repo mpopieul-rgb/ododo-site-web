@@ -1,6 +1,7 @@
 /* ================================================================
-   O'dodo Conciergerie — Design Le Collectionist
+   O'dodo Conciergerie — Design Le Collectionist v2
    Applique APRES style.css. Scope : .dom uniquement.
+   Palette : blanc / noir / bleu marine #17386f / orange #c65d1a
 ================================================================ */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&display=swap');
@@ -11,8 +12,12 @@
   --d-sans: Poppins, system-ui, sans-serif;
   --d-noir: #1f1f1e;
   --d-gris: #f7f6f4;
-  --d-bord: #e8e0d6;
+  --d-bord: #e0dcd6;
   --d-doux: #9a8f85;
+  --d-bleu: #17386f;
+  --d-bleu-vif: #2755a0;
+  --d-orange: #c65d1a;
+  --d-orange-clair: rgba(198,93,26,.1);
   background: #fff;
   font-family: var(--d-sans);
   color: var(--d-noir);
@@ -60,9 +65,14 @@
   font-size: 12px;
   font-weight: 700;
   padding: 15px 36px;
-  transition: background .18s;
+  transition: background .18s, filter .2s;
 }
-.dom .bouton.action:hover { background: #0a1522 !important; transform: none; }
+.dom .bouton.action:hover {
+  background: var(--d-orange) !important;
+  border-color: var(--d-orange) !important;
+  transform: none;
+  filter: drop-shadow(0 4px 20px rgba(198,93,26,.35));
+}
 
 .dom .bouton.d-fantome {
   background: transparent !important;
@@ -437,6 +447,175 @@
 .envoi { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; padding: 24px; border-top: 1px solid var(--d-bord); background: var(--d-gris); }
 .envoi p { margin: 0; font-size: 14px; color: var(--d-doux); width: 100%; text-align: center; }
 .dom .parcours { margin-top: 36px; }
+
+/* ════════════════════════════════════════
+   CARTE SVG - Ou nous intervenons
+   (zone bleue, rivieres blanches)
+════════════════════════════════════════ */
+.dom .d-ou {
+  display: grid; gap: 48px; align-items: start;
+}
+@media (min-width: 760px) {
+  .dom .d-ou { grid-template-columns: 5fr 7fr; }
+}
+.dom .d-map { width: 100%; height: auto; display: block; max-width: 540px; }
+.dom .d-map .zone {
+  fill: var(--d-bleu);
+  opacity: .88;
+}
+.dom .d-map .riv {
+  fill: none;
+  stroke: rgba(180,210,255,.65);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.dom .d-map text,
+.dom .d-map .label {
+  font-family: var(--d-sans);
+  font-size: 20px;
+  fill: #fff;
+  font-weight: 600;
+  letter-spacing: .03em;
+}
+.dom .d-ou table.distances { width: 100%; border-collapse: collapse; margin-top: 24px; }
+.dom .d-ou .distances th { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--d-doux); font-weight: 600; padding: 10px 0; border-bottom: 2px solid var(--d-bord); text-align: left; }
+.dom .d-ou .distances td { padding: 12px 0; border-bottom: 1px solid var(--d-bord); font-size: 14px; }
+.dom .d-ou .distances td:not(:first-child) { font-family: var(--d-serif); font-size: 16px; color: var(--d-bleu); font-weight: 400; padding-left: 12px; }
+
+/* ════════════════════════════════════════
+   SLIDER HORIZONTAL - Ce que vos hotes feront autour
+   JS ajoute du padding-bottom dynamique sur la section
+   et applique translateX selon la progression scroll.
+════════════════════════════════════════ */
+.dom section:has(.d-vues) {
+  overflow: hidden;
+  padding-right: 0;
+  padding-left: 0;
+}
+.dom section:has(.d-vues) > .int { padding-right: 0; }
+.dom section:has(.d-vues) .d-sous {
+  padding-left: 24px;
+  font-size: clamp(22px, 2.8vw, 32px);
+  margin-bottom: 24px;
+}
+@media (min-width: 760px) {
+  .dom section:has(.d-vues) > .int { padding-left: 60px; }
+  .dom section:has(.d-vues) .d-sous { padding-left: 0; }
+}
+
+.dom .d-vues {
+  display: flex;
+  gap: 3px;
+  overflow: visible;
+  will-change: transform;
+  transition: transform .06s cubic-bezier(.25,.46,.45,.94);
+}
+.dom .d-vues figure {
+  flex: 0 0 360px; margin: 0;
+  position: relative; overflow: hidden;
+}
+@media (min-width: 760px) { .dom .d-vues figure { flex-basis: 420px; } }
+@media (min-width: 1200px) { .dom .d-vues figure { flex-basis: 480px; } }
+
+.dom .d-vues figure img {
+  width: 100%; height: 340px; object-fit: cover; display: block;
+  transition: transform .5s cubic-bezier(.25,.46,.45,.94);
+}
+.dom .d-vues figure:hover img { transform: scale(1.04); }
+
+.dom .d-vues figure b {
+  position: absolute; top: 16px; left: 16px;
+  background: var(--d-bleu); color: #fff;
+  font-size: 11px; font-weight: 700; letter-spacing: .1em;
+  padding: 5px 12px; text-transform: uppercase; font-family: var(--d-sans);
+}
+.dom .d-vues figure figcaption {
+  position: absolute; inset: auto 0 0 0;
+  padding: 60px 20px 20px;
+  background: linear-gradient(0deg, rgba(10,14,20,.88), transparent);
+  color: #fff; font-family: var(--d-serif); font-size: 17px; font-weight: 400;
+  letter-spacing: -.01em;
+}
+
+/* ════════════════════════════════════════
+   SECTION SOMBRE - accentuation orange
+════════════════════════════════════════ */
+.dom .d-sombre {
+  position: relative;
+  background: radial-gradient(140% 140% at 85% 0%, #17386f 0%, #1f1f1e 50%, #050f24 100%),
+              radial-gradient(80% 80% at 10% 100%, rgba(198,93,26,.18) 0%, transparent 60%);
+}
+.dom .d-sombre::before {
+  content: "";
+  position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  background: linear-gradient(90deg, transparent 0%, var(--d-orange) 40%, var(--d-orange) 60%, transparent 100%);
+  opacity: .9;
+}
+
+/* ════════════════════════════════════════
+   TRANSITIONS DE SECTION
+   Fondu vers le haut depuis le bas du viewport
+════════════════════════════════════════ */
+.dom section {
+  opacity: 1;
+  transform: none;
+  transition: opacity .6s ease, transform .6s ease;
+}
+
+/* Orange strip sur les sections de formulaire */
+#contact .titre-form h2::after {
+  content: "";
+  display: block; width: 48px; height: 3px;
+  background: var(--d-orange); margin: 20px auto 0;
+}
+
+/* Accent bleu sur les eyebrows / etapes */
+.dom .d-eye, .dom .d-credit { color: var(--d-bleu); }
+.dom .d-credit { color: var(--d-doux); }
+
+/* Ruban vedette en orange */
+.dom .d-ruban {
+  background: var(--d-orange) !important;
+  color: #fff !important;
+  border-color: var(--d-orange) !important;
+}
+
+/* Encadre les blocs chiffres en bleu sur fond blanc */
+.d-preuves li b { color: var(--d-bleu); }
+
+/* Parcours : numeros en bleu */
+.dom .parcours li .parcours-ico > b,
+.dom .parcours li .parcours-ico svg { color: var(--d-bleu); }
+
+/* ════════════════════════════════════════
+   D-SAISONS (calendrier evenements)
+   Rendre la grille plus propre
+════════════════════════════════════════ */
+.dom .d-saisons {
+  display: grid; gap: 0;
+  border: 1px solid var(--d-bord);
+  margin: 32px 0;
+}
+@media (min-width: 640px) { .dom .d-saisons { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 1024px) { .dom .d-saisons { grid-template-columns: repeat(4, 1fr); } }
+
+.dom .d-saison {
+  padding: 28px 24px; border: 1px solid var(--d-bord);
+  margin: -1px 0 0 -1px; background: #fff;
+}
+.dom .d-saison h3 {
+  font-size: 11px; letter-spacing: .2em; text-transform: uppercase;
+  color: var(--d-bleu); font-family: var(--d-sans); font-weight: 700;
+  margin: 0 0 20px; border-bottom: 2px solid var(--d-bleu); padding-bottom: 12px;
+}
+.dom .d-saison ul { list-style: none; margin: 0; padding: 0; }
+.dom .d-saison li {
+  display: flex; flex-direction: column; gap: 2px;
+  padding: 10px 0; border-bottom: 1px solid var(--d-bord);
+}
+.dom .d-saison li:last-child { border-bottom: none; }
+.dom .d-saison time { font-family: var(--d-serif); font-size: 15px; color: var(--d-doux); font-weight: 400; }
+.dom .d-saison span { font-size: 13.5px; color: var(--d-noir); font-weight: 500; }
 
 /* Mobile */
 @media (max-width: 759px) {
