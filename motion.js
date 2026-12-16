@@ -1,4 +1,4 @@
-/* O'dodo — Motion : scroll reveal, stagger, compteurs, clip-path reveal.
+/* O'dodo — Motion : scroll reveal, stagger, compteurs, Ken Burns.
    Zero dependance. Respecte prefers-reduced-motion. */
 (function () {
   'use strict';
@@ -17,27 +17,11 @@
   }
 
   if (reduced) {
-    /* Accessibilite : tout visible immediatement */
     document.querySelectorAll('.od-watch').forEach(function (el) {
       el.classList.add('od-in');
     });
     return;
   }
-
-  /* ── Clip-path reveal sur les images (signature luxe) ── */
-  var clipIO = new IntersectionObserver(function (entries) {
-    entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
-      e.target.style.clipPath = 'inset(0 0% 0 0)';
-      clipIO.unobserve(e.target);
-    });
-  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
-
-  document.querySelectorAll('.ville img, .dodo img').forEach(function (img) {
-    img.style.clipPath = 'inset(0 100% 0 0)';
-    img.style.transition = 'clip-path .95s cubic-bezier(.16,1,.3,1), transform .55s cubic-bezier(.16,1,.3,1)';
-    clipIO.observe(img);
-  });
 
   /* ── Scroll reveal generique ── */
   var io = new IntersectionObserver(function (entries) {

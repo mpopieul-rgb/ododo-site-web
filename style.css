@@ -2315,3 +2315,352 @@ details summary {
   .vedette img { transform: none; }
 }
 
+
+/* ododo-luxe-v2-2026 */
+/* ================================================================
+   O'dodo - Design luxe v2 (audit Le Collectionist)
+   Zero rayon, zero ombre de contenu, editorial display amplifie.
+   S'applique APRES design-luxe.css pour raffiner.
+   Palette O'dodo conservee. Section nuit (bleu profond) inchangee.
+   ================================================================ */
+
+/* ═══════════════════════════════════════════════
+   RESET GLOBAL ANGLES — Le Collectionist rule
+   Zero border-radius sur tout element de contenu
+═══════════════════════════════════════════════ */
+.bouton,
+.bouton.action,
+.bouton.clair,
+.bouton.contour,
+.bouton.lune,
+.haut nav a {
+  border-radius: 0 !important;
+}
+
+.carte-logement .image,
+.dodo img,
+.ville,
+.appel,
+.appel-proprio,
+.hote,
+section.fond .hote,
+.hote-ruban,
+.boite-resa,
+.encart,
+.badge,
+.pilule {
+  border-radius: 0 !important;
+}
+
+/* ═══════════════════════════════════════════════
+   ZERO OMBRE SUR LE CONTENU
+═══════════════════════════════════════════════ */
+.bouton.action,
+.bouton.action:hover,
+section.fond .hote,
+.hote,
+.carte-logement,
+.encart,
+.boite-resa {
+  box-shadow: none !important;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO — pleine hauteur, typographie max
+═══════════════════════════════════════════════ */
+.vedette img {
+  height: 80vh;
+  min-height: 540px;
+}
+.voile h1 {
+  font-size: clamp(44px, 8vw, 88px);
+  letter-spacing: -.035em;
+}
+
+/* CTA hero — contour transparent, pur Le Collectionist */
+.voile .bouton.action {
+  background: transparent;
+  border: 1.5px solid rgba(255,255,255,.7);
+  color: #fff;
+  box-shadow: none !important;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 14px 36px;
+}
+.voile .bouton.action:hover {
+  background: rgba(255,255,255,.14);
+  transform: none;
+  box-shadow: none !important;
+}
+
+/* ═══════════════════════════════════════════════
+   BOUTONS — editorial, rectangle, uppercase
+═══════════════════════════════════════════════ */
+.bouton {
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 700;
+  transition: background .18s, border-color .18s, opacity .18s;
+}
+.bouton.action {
+  box-shadow: none !important;
+  padding: 15px 34px;
+}
+.bouton.action:hover {
+  transform: none;
+  box-shadow: none !important;
+  opacity: .88;
+}
+.bouton.contour {
+  border-width: 1.5px;
+}
+.bouton.contour:hover {
+  transform: none;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTIONS — espacements grand luxe
+═══════════════════════════════════════════════ */
+section { padding: 88px 0; }
+section.fond { padding: 88px 0; }
+section.nuit { padding: 96px 0; }
+#logements { padding-top: 60px; }
+
+section h2 {
+  font-size: clamp(30px, 4.5vw, 50px);
+  margin-bottom: 48px;
+  letter-spacing: -.03em;
+}
+
+/* ═══════════════════════════════════════════════
+   CONFIANCE — frise upgrade
+═══════════════════════════════════════════════ */
+.confiance li {
+  padding: 24px 32px;
+}
+.confiance strong {
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+/* ═══════════════════════════════════════════════
+   CARTES LOGEMENTS — angles nets, photo vive
+═══════════════════════════════════════════════ */
+.carte-logement .image {
+  border-radius: 0;
+  overflow: hidden;
+}
+.badge {
+  border-radius: 0;
+  font-size: 10px;
+  letter-spacing: .09em;
+}
+.infos .ligne1 {
+  font-size: 14px;
+  letter-spacing: .01em;
+}
+
+/* ═══════════════════════════════════════════════
+   RAIL CHAMBRES .dodo — photos nettes
+═══════════════════════════════════════════════ */
+.dodo img {
+  border-radius: 0;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.dodo strong {
+  margin-top: 10px;
+  display: block;
+}
+
+/* ═══════════════════════════════════════════════
+   BILAN AVIS — chiffres plus expressifs
+═══════════════════════════════════════════════ */
+.sources strong {
+  font-size: 32px;
+  letter-spacing: -.03em;
+}
+.bilan h2 {
+  font-size: clamp(26px, 3.8vw, 40px);
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION NUIT — spacieux, titres amplifies
+   (conserve le bleu profond)
+═══════════════════════════════════════════════ */
+section.nuit h2 {
+  font-size: clamp(28px, 4vw, 46px);
+  letter-spacing: -.03em;
+  margin-bottom: 48px;
+}
+section.nuit .bloc .picto {
+  margin-bottom: 22px;
+}
+section.nuit h3 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+/* ═══════════════════════════════════════════════
+   HOTE — plat, editorial, pas de case
+═══════════════════════════════════════════════ */
+section.fond .hote, .hote {
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 48px;
+}
+.hote-texte h2 {
+  font-size: clamp(28px, 4.5vw, 46px);
+  margin-bottom: 20px;
+}
+.hote .hote-stats strong {
+  font-size: 28px;
+  letter-spacing: -.025em;
+}
+.hote .hote-stats li {
+  padding: 16px 12px;
+}
+.hote-ruban {
+  border-radius: 0 !important;
+  font-size: 11px;
+  letter-spacing: .07em;
+  text-transform: uppercase;
+  font-weight: 700;
+  padding: 8px 14px;
+}
+@media (max-width: 759px) {
+  section.fond .hote, .hote { padding: 32px 24px; }
+}
+
+/* ═══════════════════════════════════════════════
+   GESTES — chiffres display amplifies
+═══════════════════════════════════════════════ */
+.gestes li {
+  padding: 36px 0;
+  grid-template-columns: 76px 1fr;
+}
+.gestes li::before {
+  font-size: 60px;
+  line-height: .88;
+  letter-spacing: -.05em;
+}
+.gestes strong {
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+.gestes span {
+  font-size: 15px;
+}
+
+/* ═══════════════════════════════════════════════
+   DESTINATIONS .ville — editorial plein bord
+═══════════════════════════════════════════════ */
+.ville {
+  border-radius: 0;
+  overflow: hidden;
+  display: block;
+  text-decoration: none;
+}
+.ville img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+@media (hover:hover) {
+  .ville:hover img { transform: scale(1.04); opacity: .9; }
+}
+.ville span {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: .005em;
+  padding: 14px 0 2px;
+  display: block;
+  color: var(--nuit);
+}
+.ville small {
+  font-size: 13px;
+  color: var(--doux);
+  font-weight: 400;
+  display: block;
+  padding: 0;
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   APPEL WHATSAPP + PROPRIETAIRES — plat
+═══════════════════════════════════════════════ */
+.appel {
+  border-radius: 0;
+  padding: 48px;
+}
+.appel h2 {
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: -.025em;
+  margin-bottom: 14px;
+}
+.appel-proprio {
+  border-radius: 0;
+  padding: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  border: none;
+}
+.appel-proprio h2 {
+  font-size: clamp(22px, 3vw, 34px);
+  letter-spacing: -.025em;
+  margin-bottom: 10px;
+}
+@media (max-width: 759px) {
+  .appel, .appel-proprio { padding: 36px 24px; }
+  .appel-proprio { flex-direction: column; align-items: flex-start; }
+}
+
+/* ═══════════════════════════════════════════════
+   FAQ — accordeon epure
+═══════════════════════════════════════════════ */
+details summary {
+  font-size: 17px;
+  letter-spacing: -.015em;
+  font-weight: 500;
+  padding: 22px 0;
+}
+details p {
+  font-size: 15px;
+  line-height: 1.72;
+  color: var(--doux);
+  padding-bottom: 22px;
+}
+
+/* ═══════════════════════════════════════════════
+   CATEGORIES filtres — angles nets
+═══════════════════════════════════════════════ */
+.cat .pastille,
+.pastille.c-tresor, .pastille.c-zoo,
+.pastille.c-famille, .pastille.c-pro,
+.pastille.c-mer {
+  border-radius: 2px !important;
+}
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL — priorite sur v1
+═══════════════════════════════════════════════ */
+.od-watch {
+  opacity: 0;
+  translate: 0 24px;
+  transition: opacity .7s cubic-bezier(.16,1,.3,1),
+              translate .7s cubic-bezier(.16,1,.3,1);
+}
+.od-in {
+  opacity: 1;
+  translate: 0 0;
+}
+
