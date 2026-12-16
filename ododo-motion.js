@@ -58,6 +58,8 @@ window.__ododoMotion = true;
     if (!href || href[0] === '#' || href.startsWith('http') ||
         href.startsWith('mailto') || href.startsWith('tel') ||
         a.target === '_blank') return;
+    /* Laisser les liens qui ouvrent une popup (menu-proprio) a leur propre handler */
+    if (a.classList.contains('menu-proprio')) return;
     e.preventDefault();
     curtain.classList.remove('od-hide');
     curtain.classList.add('od-show');

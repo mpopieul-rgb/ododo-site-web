@@ -477,6 +477,10 @@
   fill: #fff;
   font-weight: 600;
   letter-spacing: .03em;
+  paint-order: stroke fill;
+  stroke: var(--d-bleu);
+  stroke-width: 6;
+  stroke-linejoin: round;
 }
 .dom .d-ou table.distances { width: 100%; border-collapse: collapse; margin-top: 24px; }
 .dom .d-ou .distances th { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--d-doux); font-weight: 600; padding: 10px 0; border-bottom: 2px solid var(--d-bord); text-align: left; }
