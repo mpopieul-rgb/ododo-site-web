@@ -139,6 +139,14 @@ button { cursor: pointer; font: inherit; border: none; background: none; }
   letter-spacing: .09em;
 }
 .nav-liens .nav-cta:hover { background: #0a1522; color: #fff; }
+.nav-liens .nav-proprio {
+  background: #c65d1a;
+  color: #fff;
+  padding: 10px 22px;
+  font-size: 11px;
+  letter-spacing: .09em;
+}
+.nav-liens .nav-proprio:hover { background: #a84d16; color: #fff; }
 @media (max-width: 759px) {
   .nav-liens .nav-cta { display: none; }
   .nav-liens a:not(.nav-cta) { display: none; }
