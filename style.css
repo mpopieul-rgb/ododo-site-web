@@ -1777,3 +1777,541 @@ section.nuit { padding: 60px 0; }
   50% { opacity: .4; }
 }
 
+
+/* ododo-luxe-2026 */
+/* ================================================================
+   O'dodo - Design luxe editorial (inspire Le Collectionist)
+   Hero grand format, clip-path reveal, typographie amplifiee
+   Palette O'dodo conservee : terracotta, sable, charbon
+   ================================================================ */
+
+/* ── Variables amplifiees ── */
+:root {
+  --rayon: 6px;
+  --ombre: 0 2px 12px rgba(20,18,14,.07);
+  --ombre-forte: 0 6px 28px rgba(20,18,14,.12);
+}
+
+/* ═══════════════════════════════════════════════
+   NAVIGATION — ultra-minimale, transparente
+═══════════════════════════════════════════════ */
+.haut {
+  background: rgba(255,255,255,.92);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(232,224,214,.5);
+  transition: background .3s;
+}
+
+/* ═══════════════════════════════════════════════
+   HERO — plein ecran, typographie amplifiee
+═══════════════════════════════════════════════ */
+.vedette {
+  border-radius: 0;
+  animation: none;
+  position: relative;
+  overflow: hidden;
+}
+.vedette img {
+  width: 100%;
+  height: 70vh;
+  min-height: 480px;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.03);
+  transition: transform 8s ease-out;
+}
+.vedette.od-in img { transform: scale(1); }
+
+.voile {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+  background: linear-gradient(to bottom,
+    rgba(20,18,14,.18) 0%,
+    rgba(20,18,14,.48) 100%);
+}
+.voile .surtitre {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,.85);
+  margin-bottom: 14px;
+  display: block;
+}
+.voile h1 {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: clamp(38px, 7vw, 76px);
+  font-weight: 400;
+  color: #fff;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+  margin-bottom: 28px;
+  text-shadow: 0 2px 24px rgba(0,0,0,.22);
+  max-width: 820px;
+}
+.voile .bouton.action {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 6px;
+  padding: 14px 28px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: .02em;
+  box-shadow: 0 4px 20px rgba(198,93,26,.3);
+  transition: background .2s, transform .2s, box-shadow .2s;
+}
+.voile .bouton.action:hover {
+  background: var(--accent-fonce, #a34c12);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(198,93,26,.35);
+}
+
+/* ═══════════════════════════════════════════════
+   CONFIANCE — frise propre sans cases
+═══════════════════════════════════════════════ */
+.confiance {
+  border-top: 1px solid var(--bord);
+  border-bottom: 1px solid var(--bord);
+  gap: 0;
+  margin: 0;
+  max-width: none;
+  padding: 0;
+}
+@media (min-width: 760px) { .confiance { grid-template-columns: repeat(3,1fr); } }
+.confiance li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  border-right: 1px solid var(--bord);
+  padding: 20px 24px;
+  align-items: center;
+  flex-direction: row;
+  gap: 14px;
+  text-align: left;
+}
+.confiance li:last-child { border-right: none; }
+.confiance .ico {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  margin: 0;
+  color: var(--accent);
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+}
+.confiance strong { font-size: 15px; color: var(--nuit); }
+.confiance span { font-size: 13px; color: var(--doux); }
+
+/* ═══════════════════════════════════════════════
+   SECTIONS — espacements grand luxe
+═══════════════════════════════════════════════ */
+section { padding: 72px 0; }
+section.fond { padding: 72px 0; }
+section.nuit { padding: 80px 0; }
+#logements { padding-top: 56px; }
+
+/* Titres de sections — grand format */
+section h2 {
+  font-size: clamp(28px, 4vw, 42px);
+  letter-spacing: -.03em;
+  margin-bottom: 36px;
+}
+
+/* ═══════════════════════════════════════════════
+   CARTES LOGEMENTS — photo-first, sans cadre
+═══════════════════════════════════════════════ */
+.carte-logement .image {
+  border-radius: 8px;
+  overflow: hidden;
+}
+.piste img {
+  transition: transform .6s cubic-bezier(.16,1,.3,1);
+}
+@media (hover:hover) {
+  .carte-logement:hover .piste img { transform: scale(1.06); }
+}
+.carte-logement .infos {
+  padding-top: 12px;
+}
+.infos .ligne1 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--nuit);
+}
+.infos .note {
+  font-size: 13.5px;
+  font-weight: 500;
+}
+.badge {
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.frequent::before {
+  animation: od-pulse 2s infinite;
+}
+@keyframes od-pulse {
+  0%,100% { opacity:1; } 50% { opacity:.35; }
+}
+
+/* ═══════════════════════════════════════════════
+   CATEGORIES — onglets legers
+═══════════════════════════════════════════════ */
+.cat .pastille,
+.pastille.c-tresor, .pastille.c-zoo,
+.pastille.c-famille, .pastille.c-pro,
+.pastille.c-mer { border-radius: 6px; }
+
+/* ═══════════════════════════════════════════════
+   RAIL CHAMBRES .dodo — photos plus grandes
+═══════════════════════════════════════════════ */
+.dodo img {
+  border-radius: 8px;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  width: 100%;
+}
+.dodo strong { font-size: 15px; font-weight: 600; }
+.dodo span { font-size: 13px; color: var(--doux); }
+
+/* ═══════════════════════════════════════════════
+   BILAN AVIS — large editorial
+═══════════════════════════════════════════════ */
+.bilan { margin-bottom: 40px; }
+.bilan h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  letter-spacing: -.02em;
+}
+.sources {
+  border-top: 1px solid var(--bord);
+  border-bottom: 1px solid var(--bord);
+  gap: 0;
+  margin-bottom: 20px;
+  justify-content: flex-start;
+}
+.sources li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-right: 1px solid var(--bord);
+  padding: 14px 24px;
+  text-align: left;
+}
+.sources li:last-child { border-right: none; }
+.sources strong { font-size: 28px; letter-spacing: -.02em; color: var(--nuit); }
+.sources small { font-size: 13px; }
+.sources span { font-size: 13px; color: var(--doux); }
+
+/* Avis — citations editoriales */
+.avis {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  border-top: 1px solid var(--bord);
+  padding: 24px 0;
+  gap: 12px;
+}
+.avis blockquote {
+  margin: 0;
+  font-size: 15.5px;
+  font-weight: 400;
+  font-style: italic;
+  color: var(--texte);
+  line-height: 1.65;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent-vif);
+}
+.avis .origine {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+  padding: 0;
+  background: none;
+  border: none;
+}
+.avis .initiale {
+  width: 34px;
+  height: 34px;
+  font-size: 14px;
+  border-radius: 50%;
+  flex: 0 0 34px;
+}
+
+/* ═══════════════════════════════════════════════
+   SECTION NUIT — experience, colonnes nues
+═══════════════════════════════════════════════ */
+section.nuit h2 {
+  padding-bottom: 24px;
+  border-bottom: 1px solid rgba(255,255,255,.12);
+  margin-bottom: 0;
+  font-size: clamp(26px, 3.8vw, 40px);
+}
+section.nuit .grille3 {
+  border-top: 1px solid rgba(255,255,255,.12);
+}
+section.nuit .grille3 .bloc {
+  background: none;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-top: none;
+  padding: 32px 0;
+}
+@media (min-width: 760px) {
+  section.nuit .grille3 .bloc { padding: 32px 36px 32px 0; border-right: 1px solid rgba(255,255,255,.10); }
+  section.nuit .grille3 .bloc:not(:first-child) { padding-left: 36px; }
+  section.nuit .grille3 .bloc:last-child { border-right: none; padding-right: 0; }
+}
+section.nuit .grille3 .bloc::before { display: none; }
+section.nuit .bloc .picto {
+  background: none;
+  border-radius: 0;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 16px;
+}
+section.nuit .bloc .picto .ico {
+  width: 36px;
+  height: 36px;
+  color: var(--accent-vif);
+  stroke-width: 1.3;
+}
+section.nuit h3 { font-size: 17px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+section.nuit .grille3 p { font-size: 14.5px; color: rgba(207,218,238,.8); line-height: 1.65; }
+
+section.nuit .puces {
+  list-style: none;
+  padding: 32px 0 0;
+  border-top: 1px solid rgba(255,255,255,.10);
+  margin-top: 40px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2px 20px;
+}
+@media (min-width: 760px) { section.nuit .puces { grid-template-columns: repeat(3,1fr); } }
+section.nuit .puces li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 7px 0 7px 14px;
+  font-size: 14px;
+  color: rgba(207,218,238,.9);
+  position: relative;
+}
+section.nuit .puces li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent-vif);
+  opacity: .8;
+}
+
+/* ═══════════════════════════════════════════════
+   HOTE — split avec animation d'entree
+═══════════════════════════════════════════════ */
+section.fond .hote, .hote {
+  border-radius: 12px;
+  box-shadow: 0 8px 48px rgba(20,18,14,.18);
+}
+.hote.od-watch {
+  opacity: 1 !important;
+  translate: 0 0 !important;
+}
+.hote.od-watch .hote-photo {
+  opacity: 0;
+  transform: translateX(-28px);
+  transition: opacity .8s cubic-bezier(.16,1,.3,1),
+              transform .8s cubic-bezier(.16,1,.3,1);
+}
+.hote.od-watch .hote-texte {
+  opacity: 0;
+  transform: translateX(28px);
+  transition: opacity .8s .15s cubic-bezier(.16,1,.3,1),
+              transform .8s .15s cubic-bezier(.16,1,.3,1);
+}
+.hote.od-in .hote-photo { opacity: 1; transform: translateX(0); }
+.hote.od-in .hote-texte { opacity: 1; transform: translateX(0); }
+
+.surtitre-hote {
+  letter-spacing: .2em;
+  font-size: 11px;
+}
+.hote-texte h2 {
+  font-size: clamp(26px, 4vw, 40px);
+  letter-spacing: -.025em;
+}
+.hote .hote-stats {
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 24px 0 28px;
+  border-top: 1px solid rgba(255,255,255,.12);
+  border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.hote .hote-stats li {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-right: 1px solid rgba(255,255,255,.10);
+  padding: 14px 10px;
+}
+.hote .hote-stats li:last-child { border-right: none; }
+.hote .hote-stats strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+}
+.hote .hote-stats span {
+  font-size: 11px;
+  color: rgba(207,218,238,.7);
+  letter-spacing: .01em;
+  line-height: 1.4;
+  margin-top: 3px;
+  display: block;
+}
+.hote-ruban { border-radius: 999px; }
+.bouton.contour {
+  border-radius: 6px;
+  border-color: rgba(255,255,255,.45);
+}
+
+/* ═══════════════════════════════════════════════
+   GESTES — chiffres serif Le Collectionist
+═══════════════════════════════════════════════ */
+.gestes { counter-reset: geste; gap: 0; }
+.gestes li {
+  counter-increment: geste;
+  background: none;
+  border: none;
+  border-top: 1px solid var(--bord);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 28px 0;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  column-gap: 16px;
+  align-items: start;
+}
+.gestes li::before {
+  font-family: 'DM Serif Display', Georgia, serif;
+  font-size: 48px;
+  font-weight: 400;
+  color: var(--accent);
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  width: auto;
+  height: auto;
+  line-height: 1.0;
+  letter-spacing: -.04em;
+  align-self: start;
+}
+.gestes strong { display: block; font-size: 17px; font-weight: 600; color: var(--nuit); margin-bottom: 4px; }
+.gestes span { font-size: 14.5px; color: var(--doux); line-height: 1.65; }
+
+/* ═══════════════════════════════════════════════
+   VILLES — reveal par clip-path (gere par JS)
+═══════════════════════════════════════════════ */
+.ville {
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ville img {
+  transition: transform .55s cubic-bezier(.16,1,.3,1), opacity .3s;
+}
+@media (hover:hover) {
+  .ville:hover img { transform: scale(1.05); opacity: .88; }
+}
+.ville span {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  padding: 12px 16px;
+}
+.ville small {
+  font-size: 12.5px;
+  font-weight: 400;
+  color: var(--doux);
+  display: block;
+  margin-top: 2px;
+}
+
+/* ═══════════════════════════════════════════════
+   FAQ — accordeon plat
+═══════════════════════════════════════════════ */
+details {
+  background: none;
+  border: none;
+  border-radius: 0;
+  border-bottom: 1px solid var(--bord);
+  margin-bottom: 0;
+  padding: 0;
+}
+details:first-of-type { border-top: 1px solid var(--bord); }
+details summary {
+  padding: 20px 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+.texte h2 {
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--bord);
+  margin-bottom: 0;
+}
+
+/* ═══════════════════════════════════════════════
+   CTA & APPEL — angles propres
+═══════════════════════════════════════════════ */
+.appel { border-radius: 10px; }
+.appel-proprio { border-radius: 10px; }
+
+/* ═══════════════════════════════════════════════
+   BOUTONS — angles reduits
+═══════════════════════════════════════════════ */
+.bouton { border-radius: 6px; letter-spacing: .015em; }
+.bouton.action { box-shadow: 0 4px 16px rgba(198,93,26,.22); }
+.bouton.action:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(198,93,26,.28); }
+.bouton.clair { border-radius: 6px; }
+.haut nav a { border-radius: 6px; }
+
+/* ═══════════════════════════════════════════════
+   SCROLL REVEAL — od-watch / od-in
+═══════════════════════════════════════════════ */
+.od-watch {
+  opacity: 0;
+  translate: 0 20px;
+  transition: opacity .65s cubic-bezier(.16,1,.3,1),
+              translate .65s cubic-bezier(.16,1,.3,1);
+}
+.od-in { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .od-watch { opacity: 1; translate: 0 0; }
+  .vedette.od-in img,
+  .vedette img { transform: none; }
+}
+

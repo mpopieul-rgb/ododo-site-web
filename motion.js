@@ -1,11 +1,45 @@
-/* O'dodo — Motion : scroll reveal · stagger · compteurs.
-   Zéro dépendance. Respecte prefers-reduced-motion. */
+/* O'dodo — Motion : scroll reveal, stagger, compteurs, clip-path reveal.
+   Zero dependance. Respecte prefers-reduced-motion. */
 (function () {
   'use strict';
   if (!window.IntersectionObserver) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ── Scroll reveal ── */
+  /* ── Slow Ken Burns sur le hero ── */
+  var vedette = document.querySelector('.vedette');
+  if (vedette) {
+    var vio = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) vedette.classList.add('od-in');
+      });
+    }, { threshold: 0.1 });
+    vio.observe(vedette);
+  }
+
+  if (reduced) {
+    /* Accessibilite : tout visible immediatement */
+    document.querySelectorAll('.od-watch').forEach(function (el) {
+      el.classList.add('od-in');
+    });
+    return;
+  }
+
+  /* ── Clip-path reveal sur les images (signature luxe) ── */
+  var clipIO = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      e.target.style.clipPath = 'inset(0 0% 0 0)';
+      clipIO.unobserve(e.target);
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -32px 0px' });
+
+  document.querySelectorAll('.ville img, .dodo img').forEach(function (img) {
+    img.style.clipPath = 'inset(0 100% 0 0)';
+    img.style.transition = 'clip-path .95s cubic-bezier(.16,1,.3,1), transform .55s cubic-bezier(.16,1,.3,1)';
+    clipIO.observe(img);
+  });
+
+  /* ── Scroll reveal generique ── */
   var io = new IntersectionObserver(function (entries) {
     entries.forEach(function (e) {
       if (!e.isIntersecting) return;
@@ -14,9 +48,8 @@
     });
   }, { threshold: 0.07, rootMargin: '0px 0px -48px 0px' });
 
-  /* Éléments seuls (pas de stagger) */
-  ['section h2', 'section h3.avant', '.ville', '.encart',
-   '.boite-resa', '.appel', '.bilan', '.hote']
+  /* Elements seuls */
+  ['section h2', 'section h3.avant', '.encart', '.boite-resa', '.appel', '.bilan', '.hote']
     .forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (el) {
         if (!el.classList.contains('od-watch')) {
@@ -26,7 +59,7 @@
       });
     });
 
-  /* Groupes avec stagger : chaque enfant direct reçoit un délai progressif */
+  /* Groupes avec stagger : delai progressif sur chaque enfant direct */
   ['.grille3', '.cartes', '.gestes', '.chiffres', '.points', '.confiance', '.sources']
     .forEach(function (sel) {
       document.querySelectorAll(sel).forEach(function (parent) {
@@ -39,7 +72,7 @@
       });
     });
 
-  /* Puces : stagger rapide (0.04s) */
+  /* Puces : stagger rapide */
   document.querySelectorAll('.puces').forEach(function (ul) {
     Array.prototype.forEach.call(ul.children, function (li, i) {
       li.classList.add('od-watch');
@@ -48,10 +81,10 @@
     });
   });
 
-  /* ── Compteur animé ── */
+  /* ── Compteur anime ── */
   function animCount(el, to, dec, suf) {
     var start = performance.now();
-    var dur = 1100;
+    var dur = 1200;
     function frame(now) {
       var p = Math.min((now - start) / dur, 1);
       var ease = 1 - Math.pow(1 - p, 3);
@@ -83,7 +116,7 @@
     });
   }, { threshold: 0.5 });
 
-  /* Cibler [data-compteur] (badge note principale) */
+  /* [data-compteur] */
   document.querySelectorAll('[data-compteur]').forEach(function (el) {
     var raw = el.getAttribute('data-compteur');
     var p = parseCount(raw);
@@ -93,7 +126,7 @@
     cio.observe(el);
   });
 
-  /* Cibler les stats hôte (strong dans .hote-stats) */
+  /* Stats hote */
   document.querySelectorAll('.hote-stats strong').forEach(function (el) {
     var txt = el.firstChild ? el.firstChild.textContent : el.textContent;
     var p = parseCount(txt.trim());
@@ -105,20 +138,20 @@
     cio.observe(el);
   });
 
-  /* ── Hover parallax léger sur les photos de cartes ── */
+  /* ── Hover parallax leger sur les cartes ── */
   document.querySelectorAll('.carte-logement').forEach(function (carte) {
     var img = carte.querySelector('.piste');
     if (!img) return;
     carte.addEventListener('mousemove', function (e) {
       var r = carte.getBoundingClientRect();
-      var x = ((e.clientX - r.left) / r.width - .5) * 6;
-      var y = ((e.clientY - r.top)  / r.height - .5) * 4;
-      img.style.transform = 'translate(' + x + 'px, ' + y + 'px) scale(1.05)';
+      var x = ((e.clientX - r.left) / r.width - .5) * 5;
+      var y = ((e.clientY - r.top) / r.height - .5) * 3;
+      img.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(1.04)';
     });
     carte.addEventListener('mouseleave', function () {
       img.style.transform = '';
-      img.style.transition = 'transform .4s cubic-bezier(.16,1,.3,1)';
-      setTimeout(function () { img.style.transition = ''; }, 420);
+      img.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1)';
+      setTimeout(function () { img.style.transition = ''; }, 520);
     });
   });
 
