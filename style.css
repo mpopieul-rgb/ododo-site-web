@@ -3907,6 +3907,11 @@ main .texte.centre p { max-width: 56ch; margin: 0 auto 24px; color: var(--lc-dou
 }
 .haut .menu-proprio:hover { background: #a84d16 !important; }
 
+/* Favoris masques (fonctionnalite non prioritaire) */
+.haut nav a[href*="favoris"],
+.onglets a[href*="favoris"],
+.onglets li:has(a[href*="favoris"]) { display: none !important; }
+
 /* ── MOBILE ─────────────────────────────────────────────────── */
 @media (max-width: 759px) {
   .accroche { padding: 56px 0 48px; }
