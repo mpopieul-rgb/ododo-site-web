@@ -29,7 +29,7 @@ window.__ododoMotion = true;
       'pointer-events:none;',
     '}',
     '#od-curtain.od-show{transform:translateY(0)}',
-    '#od-curtain.od-hide{transform:translateY(-100%);transition-duration:.5s}'
+    '#od-curtain.od-hide{transform:translateY(-100%);transition-duration:.25s}'
   ].join('');
   document.head.appendChild(curtainCSS);
 
@@ -45,7 +45,7 @@ window.__ododoMotion = true;
         curtain.classList.add('od-hide');
         setTimeout(function () {
           curtain.classList.remove('od-hide');
-        }, 600);
+        }, 300);
       });
     });
   }
@@ -260,6 +260,16 @@ window.__ododoMotion = true;
     btn.addEventListener('mouseleave', function () {
       btn.style.transform = '';
     });
+  });
+
+
+
+  /* ═══════════════════════════════════════════════════════════
+     8. JEU INTERACTIF : survol au lieu du clic
+     Cible : [data-jeu] button[data-etape] sur /reservation-directe/
+  ═══════════════════════════════════════════════════════════ */
+  document.querySelectorAll('[data-jeu] button[data-etape]').forEach(function (btn) {
+    btn.addEventListener('mouseenter', function () { btn.click(); });
   });
 
 })();
