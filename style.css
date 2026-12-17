@@ -3639,6 +3639,32 @@ details p {
   padding: 10px max(5vw, 24px) 0;
 }
 
+/* HERO IMMERSIF — desktop : .vedette pleine hauteur, image en fond absolu */
+@media (min-width: 900px) {
+  .int:has(> .vedette) .vedette {
+    display: block !important;
+    height: 100vh !important;
+    min-height: 600px !important;
+  }
+  .int:has(> .vedette) .vedette img {
+    position: absolute !important;
+    inset: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+  }
+  .int:has(> .vedette) .voile {
+    position: absolute !important;
+    inset: auto 0 0 0 !important;
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 72px max(5vw, 32px) !important;
+    background: linear-gradient(to top, rgba(0,0,0,.72) 0%, rgba(0,0,0,.2) 60%, transparent 100%) !important;
+  }
+}
+
 /* Peines list */
 .peines {
   list-style: none;
