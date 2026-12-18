@@ -867,3 +867,11 @@ button { cursor: pointer; font: inherit; border: none; background: none; }
   .sr { opacity: 1; translate: 0 0; }
   .hero-lc .hero-bg { transform: none !important; }
 }
+
+/* ododo-hote-duo-2026 : deux bulles rondes à la place du portrait */
+.hote-img-col.hote-duo { display:flex; align-items:center; justify-content:center; padding:48px 24px; }
+.hote-bulles { display:flex; align-items:center; justify-content:center; }
+.hote-duo img.bulle { position:static; inset:auto; height:auto; aspect-ratio:1; object-fit:cover; object-position:50% 50%; border-radius:50% !important; width:min(300px,38vw); border:6px solid var(--gris,#f5f3f0); box-shadow:0 14px 34px rgba(0,0,0,.14); }
+.hote-duo .bulle-matthieu { margin-left:-48px; margin-top:56px; }
+.hote-duo .bulle-celine { margin-bottom:56px; }
+@media (max-width:759px){ .hote-duo img.bulle{ width:44vw; } .hote-duo .bulle-matthieu{ margin-left:-28px; margin-top:36px;} .hote-duo .bulle-celine{margin-bottom:36px;} .hote-img-col.hote-duo{min-height:0;padding:36px 16px 8px;} }
