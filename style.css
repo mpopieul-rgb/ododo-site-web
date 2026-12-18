@@ -3968,3 +3968,9 @@ main .texte.centre p { max-width: 56ch; margin: 0 auto 24px; color: var(--lc-dou
   .pied-form { padding: 20px 24px; }
 }
 
+/* ododo-hote-duo-2026 : bulles rondes (page Qui sommes-nous) */
+.hote-photo.hote-duo { display:flex; align-items:center; justify-content:center; padding:36px 20px 70px; }
+.hote-bulles { display:flex; align-items:center; justify-content:center; }
+.hote-photo.hote-duo img.visage { position:static; inset:auto; height:auto; aspect-ratio:1; object-fit:cover; border-radius:50% !important; width:min(220px,40vw); border:5px solid rgba(255,255,255,.92); box-shadow:0 14px 34px rgba(0,0,0,.3); }
+.hote-duo .visage-matthieu { margin-left:-40px; margin-top:48px; }
+.hote-duo .visage-celine { margin-bottom:48px; }
