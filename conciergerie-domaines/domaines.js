@@ -3,61 +3,84 @@
 (function () {
   'use strict';
 
-  /* ── Drag-to-scroll sur .d-vues ──────────────────────────── */
+  /* ── Carrousel .d-vues : glisser (souris), balayer (doigt), flèches, clavier ── */
   var slider = document.querySelector('.d-vues');
   if (slider) {
-    var isDown = false, startX = 0, scrollLeft = 0;
-    var lastX = 0, velocity = 0, animReq = null;
+    /* Enveloppe + flèches, ajoutées ici pour que la page marche aussi sans JS */
+    var wrap = document.createElement('div');
+    wrap.className = 'd-vues-wrap';
+    slider.parentNode.insertBefore(wrap, slider);
+    wrap.appendChild(slider);
+    slider.setAttribute('tabindex', '0');
+    slider.setAttribute('role', 'region');
+    slider.setAttribute('aria-label', 'Lieux à visiter autour de La Flèche et Durtal');
 
-    slider.addEventListener('mousedown', function (e) {
-      isDown = true;
-      slider.classList.add('dragging');
-      startX     = e.pageX - slider.offsetLeft;
-      scrollLeft = slider.scrollLeft;
-      lastX      = e.pageX;
-      velocity   = 0;
-      if (animReq) { cancelAnimationFrame(animReq); animReq = null; }
-      e.preventDefault(); /* stoppe le drag natif du navigateur sur les images */
+    function pas() {
+      var f = slider.querySelector('figure');
+      return f ? f.getBoundingClientRect().width + 3 : 400;
+    }
+    function fleche(sens, libelle) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'd-vues-fl d-vues-fl-' + (sens < 0 ? 'g' : 'd');
+      b.setAttribute('aria-label', libelle);
+      b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' +
+        (sens < 0 ? 'M15 5l-7 7 7 7' : 'M9 5l7 7-7 7') + '"/></svg>';
+      b.addEventListener('click', function () {
+        slider.scrollBy({ left: sens * pas(), behavior: 'smooth' });
+      });
+      wrap.appendChild(b);
+      return b;
+    }
+    var bG = fleche(-1, 'Lieux précédents');
+    var bD = fleche(1, 'Lieux suivants');
+    function maj() {
+      var max = slider.scrollWidth - slider.clientWidth - 2;
+      bG.hidden = slider.scrollLeft <= 2;
+      bD.hidden = slider.scrollLeft >= max;
+      wrap.classList.toggle('au-bout', slider.scrollLeft >= max);
+    }
+    slider.addEventListener('scroll', maj, { passive: true });
+    window.addEventListener('resize', maj);
+    maj();
+    slider.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { slider.scrollBy({ left: pas(), behavior: 'smooth' }); e.preventDefault(); }
+      if (e.key === 'ArrowLeft')  { slider.scrollBy({ left: -pas(), behavior: 'smooth' }); e.preventDefault(); }
     });
 
-    document.addEventListener('mouseup', function () {
+    /* Glisser à la souris (le doigt utilise le défilement natif du navigateur) */
+    var isDown = false, moved = false, startX = 0, scrollLeft = 0, lastX = 0, velocity = 0, animReq = null;
+    slider.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      isDown = true; moved = false;
+      startX = e.clientX; scrollLeft = slider.scrollLeft; lastX = e.clientX; velocity = 0;
+      if (animReq) { cancelAnimationFrame(animReq); animReq = null; }
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!isDown) return;
+      var dx = e.clientX - startX;
+      if (!moved && Math.abs(dx) > 5) { moved = true; slider.classList.add('dragging'); }
+      if (!moved) return;
+      velocity = e.clientX - lastX; lastX = e.clientX;
+      slider.scrollLeft = scrollLeft - dx;
+    });
+    function fin() {
       if (!isDown) return;
       isDown = false;
       slider.classList.remove('dragging');
-      applyInertia();
-    });
-
-    document.addEventListener('mousemove', function (e) {
-      if (!isDown) return;
-      var x    = e.pageX - slider.offsetLeft;
-      var walk = (x - startX) * 1.5; /* multiplicateur 1.5× pour une réponse vive */
-      velocity = e.pageX - lastX;
-      lastX    = e.pageX;
-      slider.scrollLeft = scrollLeft - walk;
-    });
-
-    function applyInertia() {
-      if (Math.abs(velocity) < 0.5) return;
-      slider.scrollLeft -= velocity * 1.5;
-      velocity          *= 0.88; /* décélération douce */
-      animReq = requestAnimationFrame(applyInertia);
+      if (moved) inertie();
     }
-
-    /* Empêche un clic accidentel après un drag */
-    slider.addEventListener('click', function (e) {
-      if (Math.abs(slider.scrollLeft - scrollLeft) > 4) e.preventDefault();
-    }, true);
-
-    /* Touch : overflow natif gère déjà le swipe, on bloque juste le scroll vertical */
-    slider.addEventListener('touchstart', function (e) {
-      scrollLeft = slider.scrollLeft;
-      startX     = e.touches[0].pageX;
-    }, { passive: true });
-
-    slider.addEventListener('touchmove', function (e) {
-      var dx = e.touches[0].pageX - startX;
-      if (Math.abs(dx) > 10) e.preventDefault();
-    }, { passive: false });
+    window.addEventListener('pointerup', fin);
+    window.addEventListener('pointercancel', fin);
+    function inertie() {
+      if (Math.abs(velocity) < 0.5) return;
+      slider.scrollLeft -= velocity;
+      velocity *= 0.9;
+      animReq = requestAnimationFrame(inertie);
+    }
+    /* pas de clic sur un lien/une image après un glissement */
+    slider.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    slider.addEventListener('dragstart', function (e) { e.preventDefault(); });
   }
 
   /* ── Carte SVG : survol zone ────────────────────────────── */

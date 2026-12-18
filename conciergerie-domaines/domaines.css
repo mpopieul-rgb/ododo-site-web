@@ -688,3 +688,17 @@
   .d-formats article { padding: 28px 20px; }
   .d-duel figure { min-height: 260px; }
 }
+
+/* ododo-carrousel-fleches-2026 */
+.dom .d-vues-wrap { position: relative; }
+.dom .d-vues { touch-action: pan-x pan-y; }
+.dom .d-vues.dragging { scroll-snap-type: none; scroll-behavior: auto; }
+.dom .d-vues:focus-visible { outline: 2px solid var(--accent, #c8601e); outline-offset: -2px; }
+.dom .d-vues-fl { position: absolute; top: 50%; transform: translateY(-50%); z-index: 3; width: 48px; height: 48px; border-radius: 50% !important; border: 0; background: rgba(255,255,255,.95); color: #1b1b1b; box-shadow: 0 8px 24px rgba(0,0,0,.28); cursor: pointer; display: grid; place-items: center; padding: 0; }
+.dom .d-vues-fl[hidden] { display: none; }
+.dom .d-vues-fl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.dom .d-vues-fl:hover { background: #fff; transform: translateY(-50%) scale(1.06); }
+.dom .d-vues-fl-g { left: 14px; }
+.dom .d-vues-fl-d { right: 14px; }
+.dom .d-vues-wrap.au-bout .d-vues { -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 759px) { .dom .d-vues-fl { width: 40px; height: 40px; } .dom .d-vues-fl-g { left: 8px; } .dom .d-vues-fl-d { right: 8px; } }
